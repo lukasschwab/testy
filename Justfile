@@ -15,16 +15,17 @@ help:
 test *args='./...':
   go test "$@"
 
-# lint go and nix
+# Build the repository-defined linter (dependencies and compilation are cached).
+lint-build:
+  GOTOOLCHAIN=go1.26.9 go -C tools/lint build -trimpath -o ../../bin/glint .
+
+# Lint and apply available fixes. Pass package patterns or flags to lint-go.
 lint *args:
   @just lint-go "$@"
-  @just lint-nix
 
-# lint golang
-lint-go *args:
-  golangci-lint config verify --config .golangci.yaml
-  golangci-lint run --fix --config .golangci.yaml "$@"
+lint-go *args='./...': lint-build
+  tools/lint/run -fix "$@"
 
-# lint nix
-lint-nix:
-  find . -name '*.nix' | xargs nixpkgs-fmt
+# CI-style lint without modifying sources.
+lint-check: lint-build
+  tools/lint/run ./...

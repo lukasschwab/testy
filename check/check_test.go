@@ -620,8 +620,8 @@ func TestNil(t *testing.T) {
 		check.True(t, val == nil)
 		check.Nil(t, val)
 
-		val = any("hello")        //nolint:staticcheck // intentional
-		check.True(t, val != nil) //nolint:staticcheck // intentional
+		val = any("hello")
+		check.True(t, val != nil) //nolint:SA4023 // intentionally check a non-nil interface
 
 		mt := &common.MockT{}
 		check.Nil(mt, val)
@@ -746,8 +746,8 @@ func TestNotNil(t *testing.T) {
 
 	t.Run("interface", func(t *testing.T) {
 		t.Parallel()
-		val := any("hello")       //nolint:staticcheck // intentional
-		check.True(t, val != nil) //nolint:staticcheck // intentional
+		val := any("hello")
+		check.True(t, val != nil) //nolint:SA4023 // intentionally check a non-nil interface
 		check.NotNil(t, val)
 
 		mt := &common.MockT{}

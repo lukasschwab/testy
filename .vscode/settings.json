@@ -13,8 +13,9 @@
   "go.autocompleteUnimportedPackages": true,
   "go.coverOnSingleTest": true,
   "go.coverOnSingleTestFile": true,
-  "go.lintTool": "golangci-lint",
-  "go.lintFlags": ["--config=${workspaceFolder}/.golangci.yaml", "--fast", "--fix"],
+  "go.lintTool": "glint",
+  "go.alternateTools": {"glint": "${workspaceFolder}/tools/lint/run"},
+  "go.lintFlags": ["-stdout", "."],
   "go.lintOnSave": "package",
   "go.testEnvVars": {},
   "go.testFlags": ["-tags", "manual"],
@@ -27,7 +28,7 @@
   "gopls": {
     "buildFlags": ["-tags", "manual"],
     "formatting.gofumpt": true,
-    "formatting.local": "github.com/peterldowns/check",
+    "formatting.local": "github.com/peterldowns/testy",
     "build.directoryFilters": [
       "-.toolchain",
       "-.direnv"

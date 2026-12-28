@@ -305,3 +305,22 @@ to run those commands manually. There are also Github Actions that will lint and
 your PRs.
 
 Contributions are more than welcome!
+
+### Linting
+
+The repository-defined [glint](https://github.com/lukasschwab/glint) linter lives
+in `tools/lint`, a separate Go module. Its Go 1.26.9 toolchain requirement does
+not change Testy's Go 1.21 library support or Go 1.24 test job.
+
+- `just lint` builds the linter and applies available fixes.
+- `just lint-check` runs the same non-mutating lint check as CI.
+- `just lint-build` builds `bin/glint` for package-scoped, on-save lint in VS Code.
+  Rebuild after changing the linter configuration. To run it directly, use
+  `tools/lint/run ./...` (or `tools/lint/run -fix ./...`).
+- `go -C tools/lint test ./...` tests the local analyzer adapters (run with
+  Go 1.26.9 or newer).
+
+The old golangci-lint configuration is now Go code in `tools/lint/main.go`,
+`revive.go`, and `format.go`. `//nolint` directives now name the individual
+analyzer (e.g., `//nolint:SA4023 // reason`), and unused directives still fail lint.
+See [the migration notes](tools/lint/README.md) for compatibility details.

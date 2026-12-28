@@ -12,7 +12,7 @@ jobs:
       - name: setup-go
         uses: actions/setup-go@v5
         with:
-          go-version: 1.24 # matches `go version` in nix devshell
+          go-version: "1.24.0"
           cache: true
           cache-dependency-path: go.sum
       - name: build
@@ -26,12 +26,14 @@ jobs:
       - name: setup-go
         uses: actions/setup-go@v5
         with:
-          go-version: 1.24 # matches `go version` in nix devshell
+          go-version-file: tools/lint/go.mod
           cache: true
-          cache-dependency-path: go.sum
-      - name: golangci-lint
-        uses: golangci/golangci-lint-action@v6.5.0
-        with:
-          install-mode: "binary"
-          version: v1.64.5 # matches `golangci-lint version` in nix devshell
-          verify: true
+          cache-dependency-path: |
+            go.sum
+            tools/lint/go.sum
+      - name: test lint configuration
+        run: go -C tools/lint test -trimpath ./...
+      - name: build glint
+        run: go -C tools/lint build -trimpath -o ../../bin/glint .
+      - name: lint
+        run: tools/lint/run ./...

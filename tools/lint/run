@@ -1,0 +1,10 @@
+#!/bin/sh
+# Use the lint toolchain without changing the library's supported Go version.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+export GOTOOLCHAIN=go1.26.9
+if [ ! -x "$root/bin/glint" ]; then
+    echo "Build the linter first: just lint-build" >&2
+    exit 1
+fi
+exec "$root/bin/glint" "$@"
