@@ -323,4 +323,3 @@ not change Testy's Go 1.21 library support or Go 1.24 test job.
 The old golangci-lint configuration is now Go code in `tools/lint/main.go`,
 `revive.go`, and `format.go`. `//nolint` directives now name the individual
 analyzer (e.g., `//nolint:SA4023 // reason`), and unused directives still fail lint.
-See [the migration notes](tools/lint/README.md) for compatibility details.
