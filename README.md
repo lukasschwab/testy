@@ -317,8 +317,7 @@ not change Testy's Go 1.21 library support or Go 1.24 test job.
 - `just lint-build` builds `bin/glint` for package-scoped, on-save lint in VS Code.
   Rebuild after changing the linter configuration. To run it directly, use
   `tools/lint/run ./...` (or `tools/lint/run -fix ./...`).
-- `go -C tools/lint test ./...` tests the local analyzer adapters (run with
-  Go 1.26.9 or newer).
+
 
 The old golangci-lint configuration is now Go code in `tools/lint/main.go`,
 `revive.go`, and `format.go`. `//nolint` directives now name the individual

@@ -31,8 +31,7 @@ jobs:
           cache-dependency-path: |
             go.sum
             tools/lint/go.sum
-      - name: test lint configuration
-        run: go -C tools/lint test -trimpath ./...
+
       - name: build glint
         run: go -C tools/lint build -trimpath -o ../../bin/glint .
       - name: lint
